@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>जापानी क्रियाविशेषण (Adverbs) अन्तरक्रियात्मक क्विज</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --navy: #181C24;
+      --navy-soft: #283041;
+      --brand-red: #B52421;
+      --brand-red-bg: #FEF2F2;
+      --success: #16A34A;
+      --success-bg: #F0FDF4;
+      --success-text: #14532D;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Hide furigana when toggled off */
+    body.hide-furigana rt {
+      display: none;
+    }
+
+    ruby {
+      ruby-align: center;
+    }
+
+    rt {
+      font-size: 0.56em;
+      color: #475569;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 26px 16px 22px;
+      text-align: center;
+      border-bottom: 4px solid var(--brand-red);
+      box-shadow: 0 4px 14px rgba(24, 28, 36, 0.12);
+    }
+
+    header .brand-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(181, 36, 33, 0.9);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: #CBD5E1;
+      font-size: 0.96rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 20px auto;
+      padding: 0 16px 56px;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .stats .stat-correct { color: var(--success); }
+    .stats .stat-wrong { color: var(--brand-red); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--navy-soft); }
+
+    .btn-furigana {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-furigana.on {
+      background: var(--brand-red);
+      color: #FFFFFF;
+      border-color: var(--brand-red);
+    }
+
+    .btn-filter {
+      background: #F1F5F9;
+      color: #334155;
+      border-color: var(--border);
+    }
+    .btn-filter:hover { background: #E2E8F0; }
+    .btn-filter.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-reset {
+      background: #FFFFFF;
+      color: var(--brand-red);
+      border-color: #FECACA;
+    }
+    .btn-reset:hover { background: var(--brand-red-bg); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--brand-red));
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .question-card.is-correct {
+      border-color: #BBF7D0;
+    }
+
+    .question-card.is-wrong {
+      border-color: #FECACA;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .badge-pending { background: #F1F5F9; color: #475569; }
+    .badge-correct { background: var(--success-bg); color: var(--success); border: 1px solid #BBF7D0; }
+    .badge-wrong { background: var(--brand-red-bg); color: var(--brand-red); border: 1px solid #FECACA; }
+
+    .q-text {
+      font-size: 1.26rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--navy);
+      line-height: 2.05;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      color: var(--navy);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #F1F5F9;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success-text);
+    }
+
+    .option-btn.incorrect {
+      background: var(--brand-red-bg);
+      border-color: var(--brand-red);
+      color: #7F1D1D;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      display: none;
+    }
+
+    .explanation.show { display: block; }
+
+    .explanation h4 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sentence-ne {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: #1E293B;
+      font-size: 0.96rem;
+    }
+
+    .opt-explanations {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .opt-explanations li {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid #F1F5F9;
+    }
+
+    .opt-explanations li.is-correct {
+      background: var(--success-bg);
+      border-color: #BBF7D0;
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-box {
+      background: var(--card);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 24px;
+      display: none;
+      box-shadow: 0 6px 20px rgba(24, 28, 36, 0.08);
+    }
+
+    .summary-box.show { display: block; }
+    .summary-box h2 { margin: 0 0 8px; color: var(--navy); }
+    .summary-box p { margin: 0; font-size: 1.05rem; font-weight: 600; }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.3rem; }
+      .q-text { font-size: 1.12rem; }
+      .topbar { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-tag">Kiran Sensei · 日本語クイズ</div>
+    <h1>जापानी क्रियाविशेषण (Adverbs) क्विज — ५१ प्रश्न</h1>
+    <p>हरेक प्रश्नमा उत्तर छान्नुहोस् — वाक्यको अर्थ र सबै विकल्पको नेपाली व्याख्या तुरुन्तै देखिनेछ।</p>
+  </header>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div class="stats">
+          <span id="scoreText">अंक: 0 / 51</span>
+          <span id="answeredText">उत्तर दिइएको: 0 / 51</span>
+          <span class="stat-correct" id="correctCountText">सही: 0</span>
+          <span class="stat-wrong" id="wrongCountText">गलत: 0</span>
+        </div>
+        <div class="controls">
+          <button class="btn-furigana on" id="furiganaToggleBtn" type="button">ふりがな: ON</button>
+          <button class="btn-primary" id="revealAllBtn" type="button">सबै व्याख्या</button>
+          <button class="btn-reset" id="resetBtn" type="button">रिसेट</button>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="controls" id="filterBar">
+        <button class="btn-filter active" data-filter="all" type="button">सबै (51)</button>
+        <button class="btn-filter" data-filter="unanswered" type="button">बाँकी</button>
+        <button class="btn-filter" data-filter="incorrect" type="button">गलत</button>
+        <button class="btn-filter" data-filter="correct" type="button">सही</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="summary-box" id="summaryBox">
+      <h2>🎉 क्विज सम्पन्न भयो!</h2>
+      <p id="summaryText"></p>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        num: "1",
+        q: "<ruby>理由<rt>りゆう</rt></ruby>はよく<ruby>分<rt>わ</rt></ruby>からないが、（　　）<ruby>一度<rt>いちど</rt></ruby><ruby>試<rt>ため</rt></ruby>してみることにした。",
+        options: ["ぼんやり", "まもなく", "ともかく", "やがて"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: कारण राम्ररी थाहा नभए पनि, जे होस् एकपटक प्रयास गरेर हेर्ने निर्णय गरें।",
+        optNe: [
+          "ぼんやり (धमिलो / ध्यान नदिई): यहाँ अर्थ मिल्दैन किनकि निर्णय गर्ने सन्दर्भ छ।",
+          "まもなく (केही बेरमै): समय जनाउने शब्द हो, 'जे होस्' को अर्थ दिँदैन।",
+          "ともかく (जे होस् / जे भए पनि): सही उत्तर — अरू कुरा थाहा नभए पनि पहिले यो गर्ने भन्ने अर्थमा प्रयोग हुन्छ।",
+          "やがて (अन्ततः / केही समयपछि): भविष्यमा हुने कुरा जनाउँछ, यहाँ उपयुक्त छैन।"
+        ]
+      },
+      {
+        num: "2",
+        q: "<ruby>詳<rt>くわ</rt></ruby>しい<ruby>説明<rt>せつめい</rt></ruby>は<ruby>後<rt>あと</rt></ruby>で<ruby>聞<rt>き</rt></ruby>くことにして、（　　）<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>を<ruby>提出<rt>ていしゅつ</rt></ruby>してください。",
+        options: ["とりあえず", "みずから", "まことに", "ふたたび"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: विस्तृत व्याख्या पछि सुन्ने गरी, अहिलेलाई आवश्यक कागजात बुझाइदिनुहोस्।",
+        optNe: [
+          "とりあえず (अहिलेलाई / पहिले यो चाहिँ): सही उत्तर — पूर्ण तयारी वा व्याख्याअघि अस्थायी रूपमा गर्ने काममा प्रयोग हुन्छ।",
+          "みずから (आफैँ): कर्ताले आफैँ काम गरेको जनाउँछ।",
+          "まことに (साँच्चै / अत्यन्तै): जोड दिन प्रयोग हुने शब्द हो।",
+          "ふたたび (फेरि): दोहोर्‍याउने अर्थ दिन्छ।"
+        ]
+      },
+      {
+        num: "3",
+        q: "<ruby>予算<rt>よさん</rt></ruby>は<ruby>限<rt>かぎ</rt></ruby>られているが、<ruby>何<rt>なん</rt></ruby>とか<ruby>工夫<rt>くふう</rt></ruby>して（　　）みようと<ruby>思<rt>おも</rt></ruby>う。",
+        options: ["わざわざ", "はるかに", "ひろびろと", "なんとか"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: बजेट सीमित भए पनि जसरी हुन्छ उपाय निकालेर गर्ने कोसिस गर्छु।",
+        optNe: [
+          "わざわざ (नचाहिँदो दुःख गरेर / विशेष गरी): यहाँ मिल्दैन।",
+          "はるかに (धेरै नै / निकै): तुलनात्मक फरक जनाउँछ।",
+          "ひろびろと (खुला / फराकिलो): ठाउँको वर्णनमा आउँछ।",
+          "なんとか (जसरी हुन्छ / कुनै न कुनै तरिकाले): सही उत्तर — गाह्रो अवस्थामा पनि उपाय लगाउने अर्थ दिन्छ।"
+        ]
+      },
+      {
+        num: "4",
+        q: "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>前日<rt>ぜんじつ</rt></ruby>は、<ruby>少<rt>すこ</rt></ruby>し（　　）<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>たほうが<ruby>安心<rt>あんしん</rt></ruby>だ。",
+        options: ["まれに", "はやめに", "ぼんやり", "よほど"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: यात्राको अघिल्लो दिन अलि चाँडै घरबाट निस्किए ढुक्क हुन्छ।",
+        optNe: [
+          "まれに (कहिलेकाहीँ): आवृत्ति जनाउँछ।",
+          "はやめに (अलि चाँडै / समयभन्दा अगाडि): सही उत्तर — समयको सन्दर्भमा सबैभन्दा उपयुक्त।",
+          "ぼんやり (धमिलो / टोलाएर): यहाँ मिल्दैन।",
+          "よほど (काफी / निकै): मात्रा जनाउँछ।"
+        ]
+      },
+      {
+        num: "5",
+        q: "この<ruby>地域<rt>ちいき</rt></ruby>は<ruby>交通<rt>こうつう</rt></ruby>の<ruby>便<rt>べん</rt></ruby>がよく、<ruby>以前<rt>いぜん</rt></ruby><ruby>住<rt>す</rt></ruby>んでいた<ruby>町<rt>まち</rt></ruby>より（　　）<ruby>便利<rt>べんり</rt></ruby>だ。",
+        options: ["はるかに", "ともかく", "ふと", "まことに"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: यो क्षेत्र यातायातको हिसाबले राम्रो छ र पहिले बसेको सहरभन्दा धेरै नै सहज छ।",
+        optNe: [
+          "はるかに (धेरै नै / निकै): सही उत्तर — तुलना गर्दा ठूलो फरक देखाउन प्रयोग हुन्छ।",
+          "ともかく (जे होस्): तुलनामा प्रयोग हुँदैन।",
+          "ふと (अचानक): विचार वा घटनामा आउँछ।",
+          "まことに (साँच्चै): 'より' सँगको तुलनात्मक जोडमा कम उपयुक्त।"
+        ]
+      },
+      {
+        num: "6",
+        q: "<ruby>社長<rt>しゃちょう</rt></ruby>（　　）が<ruby>現場<rt>げんば</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れ、<ruby>従業員<rt>じゅうぎょういん</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>を<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>聞<rt>き</rt></ruby>いた。",
+        options: ["とりあえず", "ぼんやり", "みずから", "やがて"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: अध्यक्ष आफैँ कार्यस्थलमा आएर कर्मचारीहरूको राय सिधै सुन्नुभयो।",
+        optNe: [
+          "とりあえず (अहिलेलाई): व्यक्ति पछि आउने शब्द होइन।",
+          "ぼんやり (धमिलो): यहाँ मिल्दैन।",
+          "みずから (स्वयं / आफैँ): सही उत्तर — अरूलाई नपठाई आफैँ उपस्थित भएको जनाउँछ।",
+          "やがて (अन्ततः): समय जनाउँछ।"
+        ]
+      },
+      {
+        num: "7",
+        q: "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しい<ruby>彼<rt>かれ</rt></ruby>も、<ruby>休日<rt>きゅうじつ</rt></ruby>くらいは<ruby>家<rt>いえ</rt></ruby>で（　　）<ruby>過<rt>す</rt></ruby>ごしたいそうだ。",
+        options: ["わざと", "みずから", "まもなく", "のんびり"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: सधैँ व्यस्त हुने उनी बिदाको दिनमा चाहिँ घरमै आरामसँग बिताउन चाहन्छन् रे।",
+        optNe: [
+          "わざと (जानाजानी): गलत अर्थ दिन्छ।",
+          "みずから (आफैँ): यहाँ मिल्दैन।",
+          "まもなく (केही बेरमै): समय जनाउँछ।",
+          "のんびり (आरामसँग / ढुक्कले): सही उत्तर — बिदामा तनावमुक्त समय बिताउने भाव।"
+        ]
+      },
+      {
+        num: "8",
+        q: "<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>眺<rt>なが</rt></ruby>めていたら、（　　）<ruby>学生時代<rt>がくせいじだい</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby>のことを<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>した。",
+        options: ["はるかに", "ふと", "まれに", "ともかく"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: झ्यालबाहिर हेरिरहँदा अचानक कलेजतिरका साथीको याद आयो।",
+        optNe: [
+          "はるかに (धेरै): यहाँ मिल्दैन।",
+          "ふと (अचानक / एक्कासि मनमा): सही उत्तर — बिना योजना कुनै कुरा याद आउँदा प्रयोग हुन्छ।",
+          "まれに (कहिलेकाहीँ): आवृत्ति जनाउँछ।",
+          "ともかく (जे होस्): यहाँ मिल्दैन।"
+        ]
+      },
+      {
+        num: "9",
+        q: "この<ruby>店<rt>みせ</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>は、<ruby>値段<rt>ねだん</rt></ruby>の（　　）とてもおいしいと<ruby>評判<rt>ひょうばん</rt></ruby>だ。",
+        options: ["まもなく", "ふたたび", "わりに", "みずから"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: यो पसलको खाना मूल्यको तुलनामा धेरै मिठो छ भन्ने चर्चा छ।",
+        optNe: [
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "ふたたび (फेरि): मिल्दैन।",
+          "わりに (को तुलनामा / अपेक्षाकृत): सही उत्तर — '値段のわりに' ले सस्तो/कम मूल्यको तुलनामा राम्रो गुणस्तर जनाउँछ।",
+          "みずから (आफैँ): मिल्दैन।"
+        ]
+      },
+      {
+        num: "10",
+        q: "<ruby>彼<rt>かれ</rt></ruby>がそんな<ruby>無責任<rt>むせきにん</rt></ruby>な<ruby>発言<rt>はつげん</rt></ruby>をするとは、（　　）<ruby>思<rt>おも</rt></ruby>わなかった。",
+        options: ["まさか", "なんとか", "まれに", "のんびり"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: उनले त्यस्तो गैरजिम्मेवार कुरा बोल्लान् भन्ने त पटक्कै सोचेको थिइनँ।",
+        optNe: [
+          "まさか (पटक्कै / यस्तो होला भनेर): सही उत्तर — नकारात्मक क्रियासँग आएर अविश्वास जनाउँछ।",
+          "なんとか (जसरी हुन्छ): यहाँ मिल्दैन।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "のんびり (आरामसँग): मिल्दैन।"
+        ]
+      },
+      {
+        num: "11",
+        q: "<ruby>日本語<rt>にほんご</rt></ruby><ruby>学習者<rt>がくしゅうしゃ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は<ruby>年々<rt>ねんねん</rt></ruby><ruby>増<rt>ふ</rt></ruby>えており、<ruby>日本語<rt>にほんご</rt></ruby><ruby>教育<rt>きょういく</rt></ruby>への<ruby>関心<rt>かんしん</rt></ruby>も（　　）<ruby>高<rt>たか</rt></ruby>まっている。",
+        options: ["ふと", "とりあえず", "ともかく", "ますます"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: जापानी भाषा सिक्नेहरूको संख्या वर्षेनी बढिरहेको छ र शिक्षाप्रतिको चासो पनि झन्झन् बढ्दैछ।",
+        optNe: [
+          "ふと (अचानक): क्रमिक वृद्धिसँग मिल्दैन।",
+          "とりあえず (अहिलेलाई): मिल्दैन।",
+          "ともかく (जे होस्): मिल्दैन।",
+          "ますます (झन्झन् / अझै बढी): सही उत्तर — क्रमशः बढ्दै जाने अवस्था जनाउँछ।"
+        ]
+      },
+      {
+        num: "12",
+        q: "<ruby>彼<rt>かれ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>も<ruby>言<rt>い</rt></ruby>わず、<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を（　　）<ruby>眺<rt>なが</rt></ruby>めていた。",
+        options: ["まことに", "ぼんやり", "ますます", "わざわざ"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: उनी केही नबोली झ्यालबाहिर टोलाएर हेरिरहेका थिए।",
+        optNe: [
+          "まことに (साँच्चै): हेर्ने तरिका जनाउँदैन।",
+          "ぼんやり (टोलाएर / ध्यान नदिई): सही उत्तर — '眺める' सँग स्वाभाविक रूपमा मिल्छ।",
+          "ますます (झन्झन्): मिल्दैन।",
+          "わざわざ (विशेष गरी): मिल्दैन।"
+        ]
+      },
+      {
+        num: "13",
+        q: "<ruby>会議<rt>かいぎ</rt></ruby>は（　　）<ruby>始<rt>はじ</rt></ruby>まりますので、<ruby>席<rt>せき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いてお<ruby>待<rt>ま</rt></ruby>ちください。",
+        options: ["まもなく", "やがて", "まれに", "よほど"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: बैठक केही बेरमै सुरु हुने भएकाले कृपया सिटमा बसेर प्रतीक्षा गर्नुहोस्।",
+        optNe: [
+          "まもなく (केही बेरमै / चाँडै): सही उत्तर — निकट भविष्यमा हुने घटना जनाउँछ।",
+          "やがて (अन्ततः): अलि लामो वा औपचारिक/साहित्यिक समयमा प्रयोग हुन्छ।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "よほど (निकै): मिल्दैन।"
+        ]
+      },
+      {
+        num: "14",
+        q: "この<ruby>地域<rt>ちいき</rt></ruby>では、<ruby>冬<rt>ふゆ</rt></ruby>に<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ることは（　　）しかない。",
+        options: ["ますます", "なんとか", "まれに", "ひろびろと"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: यो क्षेत्रमा हिउँदमा हिउँ पर्ने कुरा विरलै मात्र हुन्छ।",
+        optNe: [
+          "ますます (झन्झन्): मिल्दैन।",
+          "なんとか (जसरी हुन्छ): मिल्दैन।",
+          "まれに (विरलै / कहिलेकाहीँ): सही उत्तर — कम आवृत्ति जनाउँछ।",
+          "ひろびろと (फराकिलो): मिल्दैन।"
+        ]
+      },
+      {
+        num: "15",
+        q: "この<ruby>制度<rt>せいど</rt></ruby>は（　　）、すべての<ruby>学生<rt>がくせい</rt></ruby>に<ruby>平等<rt>びょうどう</rt></ruby>な<ruby>機会<rt>きかい</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えることを<ruby>目的<rt>もくてき</rt></ruby>としている。",
+        options: ["なんとか", "<ruby>本来<rt>ほんらい</rt></ruby>", "わざと", "のんびり"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: यो प्रणाली मूलतः सबै विद्यार्थीलाई समान अवसर दिने उद्देश्यले बनाइएको हो।",
+        optNe: [
+          "なんとか (जसरी हुन्छ): मिल्दैन।",
+          "本来 (मूलतः / वास्तवमा): सही उत्तर — मौलिक उद्देश्य वा स्वभाव जनाउँछ।",
+          "わざと (जानाजानी): मिल्दैन।",
+          "のんびり (आरामसँग): मिल्दैन।"
+        ]
+      },
+      {
+        num: "16",
+        q: "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>が<ruby>忙<rt>いそが</rt></ruby>しい（　　）、<ruby>毎日<rt>まいにち</rt></ruby><ruby>自炊<rt>じすい</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けている。",
+        options: ["はるかに", "ともかく", "ふと", "わりに"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: काममा व्यस्त भए पनि (व्यस्तताको तुलनामा) उनी हरेक दिन आफैँ पकाएर खाइरहेकी छिन्।",
+        optNe: [
+          "はるかに (धेरै): मिल्दैन।",
+          "ともかく (जे होस्): '忙しいともかく' व्याकरणिक रूपमा मिल्दैन।",
+          "ふと (अचानक): मिल्दैन।",
+          "わりに (को तुलनामा): सही उत्तर — '忙しいわりに' ले व्यस्तताको अपेक्षाविपरीत काम देखाउँछ।"
+        ]
+      },
+      {
+        num: "17",
+        q: "<ruby>彼<rt>かれ</rt></ruby>は<ruby>今回<rt>こんかい</rt></ruby>の<ruby>失敗<rt>しっぱい</rt></ruby>をきっかけに、（　　）<ruby>努力<rt>どりょく</rt></ruby>するようになった。",
+        options: ["ますます", "まもなく", "まさか", "とりあえず"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: यो असफलतालाई आधार बनाएर उनी झन्झन् मेहनत गर्न थाले।",
+        optNe: [
+          "ますます (झन्झन् / अझै बढी): सही उत्तर — प्रयास बढ्दै गएको जनाउँछ।",
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "まさか (पटक्कै): मिल्दैन।",
+          "とりあえず (अहिलेलाई): मिल्दैन।"
+        ]
+      },
+      {
+        num: "18",
+        q: "その<ruby>事故<rt>じこ</rt></ruby>について、<ruby>詳<rt>くわ</rt></ruby>しい<ruby>原因<rt>げんいん</rt></ruby>は（　　）、まずは<ruby>被害<rt>ひがい</rt></ruby><ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>がある。",
+        options: ["まれに", "ぼんやり", "ともかく", "わざわざ"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: त्यो दुर्घटनाको विस्तृत कारण जे होस्, पहिले क्षतिको अवस्था जाँच्नुपर्छ।",
+        optNe: [
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "ぼんやり (धमिलो): मिल्दैन।",
+          "ともかく (जे होस् / पछि हेरौँला): सही उत्तर — तत्कालको प्राथमिकतामा जोड दिन्छ।",
+          "わざわざ (विशेष गरी): मिल्दैन।"
+        ]
+      },
+      {
+        num: "19",
+        q: "<ruby>彼<rt>かれ</rt></ruby>は（　　）<ruby>疲<rt>つか</rt></ruby>れていたらしく、<ruby>帰宅<rt>きたく</rt></ruby>するとすぐに<ruby>寝<rt>ね</rt></ruby>てしまった。",
+        options: ["とりあえず", "よほど", "ふたたび", "みずから"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: उनी निकै थाकेका रहेछन्, घर पुग्नेबित्तिकै सुते।",
+        optNe: [
+          "とりあえず (अहिलेलाई): मिल्दैन।",
+          "よほど (निकै / अत्यन्तै): सही उत्तर — थकाइको उच्च मात्रा जनाउँछ।",
+          "ふたたび (फेरि): मिल्दैन।",
+          "みずから (आफैँ): मिल्दैन।"
+        ]
+      },
+      {
+        num: "20",
+        q: "このマンションは<ruby>窓<rt>まど</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく、<ruby>部屋<rt>へや</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>が（　　）としていて<ruby>気持<rt>きも</rt></ruby>ちがいい。",
+        options: ["まことに", "まさか", "はやめに", "ひろびろ"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: यो अपार्टमेन्टका झ्याल ठूला छन् र पूरै कोठा फराकिलो भएकाले आनन्द लाग्छ।",
+        optNe: [
+          "まことに (साँच्चै): '〜としていて' सँग मिल्दैन।",
+          "まさか (पटक्कै): मिल्दैन।",
+          "はやめに (चाँडै): मिल्दैन।",
+          "ひろびろ (फराकिलो / खुला): सही उत्तर — 'ひろびろとしている' ले कोठाको आकार जनाउँछ।"
+        ]
+      },
+      {
+        num: "21",
+        q: "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>今回<rt>こんかい</rt></ruby>のプロジェクトのために、（　　）<ruby>海外<rt>かいがい</rt></ruby>まで<ruby>足<rt>あし</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>んでくれた。",
+        options: ["まもなく", "やがて", "わざわざ", "なんとか"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: यो प्रोजेक्टका लागि उनी विशेष दुःख गरेर विदेशसम्मै आइपुगिन्।",
+        optNe: [
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "やがて (अन्ततः): मिल्दैन।",
+          "わざわざ (विशेष गरी / दुःख गरेर): सही उत्तर — यात्राको अतिरिक्त प्रयास जनाउँछ।",
+          "なんとか (जसरी हुन्छ): मिल्दैन।"
+        ]
+      },
+      {
+        num: "22",
+        q: "<ruby>長<rt>なが</rt></ruby>い<ruby>冬<rt>ふゆ</rt></ruby>が<ruby>終<rt>お</rt></ruby>わり、<ruby>暖<rt>あたた</rt></ruby>かい<ruby>春<rt>はる</rt></ruby>が<ruby>来<rt>く</rt></ruby>ると、（　　）<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>める。",
+        options: ["やがて", "わざと", "とりあえず", "みずから"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: लामो जाडो सकिएर न्यानो वसन्त आएपछि बिस्तारै/अन्ततः फूल फुल्न थाल्छन्।",
+        optNe: [
+          "やがて (केही समयपछि / अन्ततः): सही उत्तर — प्राकृतिक क्रमको समय जनाउँछ।",
+          "わざと (जानाजानी): मिल्दैन।",
+          "とりあえず (अहिलेलाई): मिल्दैन।",
+          "みずから (आफैँ): मिल्दैन।"
+        ]
+      },
+      {
+        num: "23",
+        q: "ご<ruby>多忙<rt>たぼう</rt></ruby>のところ、ご<ruby>協力<rt>きょうりょく</rt></ruby>いただき、（　　）ありがとうございます。",
+        options: ["ふと", "はるかに", "まれに", "まことに"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: व्यस्तताका बाबजुद सहयोग गरिदिनुभएकोमा साँच्चै धेरै धन्यवाद।",
+        optNe: [
+          "ふと (अचानक): मिल्दैन।",
+          "はるかに (धेरै): मिल्दैन।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "まことに (साँच्चै / हृदयदेखि): सही उत्तर — औपचारिक धन्यवादमा प्रयोग हुन्छ।"
+        ]
+      },
+      {
+        num: "24",
+        q: "この<ruby>地域<rt>ちいき</rt></ruby>では<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ることは（　　）で、<ruby>雪<rt>ゆき</rt></ruby>に<ruby>慣<rt>な</rt></ruby>れていない<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い。",
+        options: ["ますます", "まれ", "なんとか", "ほとんど"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: यो क्षेत्रमा हिउँ पर्नु दुर्लभ भएकाले हिउँमा बानी नपरेका मानिस धेरै छन्।",
+        optNe: [
+          "ますます (झन्झन्): मिल्दैन।",
+          "まれ (दुर्लभ / विरलै): सही उत्तर — '〜で' सँग जोडिएर अवस्था जनाउँछ।",
+          "なんとか (जसरी हुन्छ): मिल्दैन।",
+          "ほとんど (प्रायः / लगभग): 'ほとんどで' सामान्यतया प्रयोग हुँदैन।"
+        ]
+      },
+      {
+        num: "25",
+        q: "<ruby>彼<rt>かれ</rt></ruby>は<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby>を<ruby>待<rt>ま</rt></ruby>つのではなく、（　　）<ruby>考<rt>かんが</rt></ruby>えて<ruby>行動<rt>こうどう</rt></ruby>することを<ruby>大切<rt>たいせつ</rt></ruby>にしている。",
+        options: ["みずから", "まもなく", "ぼんやり", "ともかく"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: उनी कम्पनीको निर्देशन पर्खनुको सट्टा आफैँ सोचेर काम गर्न महत्त्व दिन्छन्।",
+        optNe: [
+          "みずから (आफैँ): सही उत्तर — स्वतन्त्र पहल जनाउँछ।",
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "ぼんやり (धमिलो): मिल्दैन।",
+          "ともかく (जे होस्): मिल्दैन।"
+        ]
+      },
+      {
+        num: "26",
+        q: "<ruby>細<rt>こま</rt></ruby>かいことは（　　）、まずは<ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れを<ruby>理解<rt>りかい</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+        options: ["ふと", "はるかに", "ともかく", "まれに"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: सानातिना कुरा जे होस्, पहिले समग्र प्रवाह बुझ्नु महत्त्वपूर्ण छ।",
+        optNe: [
+          "ふと (अचानक): मिल्दैन।",
+          "はるかに (धेरै): मिल्दैन।",
+          "ともかく (जे होस्): सही उत्तर — विवरणलाई पछि सारेर मुख्य कुरामा जोड दिन्छ।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।"
+        ]
+      },
+      {
+        num: "27",
+        q: "この<ruby>地域<rt>ちいき</rt></ruby>は（　　）<ruby>安全<rt>あんぜん</rt></ruby>だと<ruby>言<rt>い</rt></ruby>われているが、<ruby>夜遅<rt>よるおそ</rt></ruby>く<ruby>一人<rt>ひとり</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>くのは<ruby>避<rt>さ</rt></ruby>けたほうがいい。",
+        options: ["<ruby>本来<rt>ほんらい</rt></ruby>", "<ruby>比較的<rt>ひかくてき</rt></ruby>", "やがて", "わざわざ"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: यो क्षेत्र तुलनात्मक रूपमा सुरक्षित मानिन्छ, तर राति अबेर एक्लै हिँड्नु राम्रो होइन।",
+        optNe: [
+          "本来 (मूलतः): तुलनात्मक संकेतसँग कम मिल्छ।",
+          "比較的 (तुलनात्मक रूपमा): सही उत्तर — अरू ठाउँसँग दाँजेर स्तर बताउँछ।",
+          "やがて (अन्ततः): मिल्दैन।",
+          "わざわざ (विशेष गरी): मिल्दैन।"
+        ]
+      },
+      {
+        num: "28",
+        q: "<ruby>彼<rt>かれ</rt></ruby>が<ruby>今回<rt>こんかい</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>するとは（　　）<ruby>思<rt>おも</rt></ruby>っていなかったので、<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>驚<rt>おどろ</rt></ruby>いた。",
+        options: ["とりあえず", "のんびり", "みずから", "まさか"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: उनी यो परीक्षामा पास होलान् भन्ने पटक्कै सोचेको थिइनँ, नतिजा देखेर छक्क परें।",
+        optNe: [
+          "とりあえず (अहिलेलाई): मिल्दैन।",
+          "のんびり (आरामसँग): मिल्दैन।",
+          "みずから (आफैँ): मिल्दैन।",
+          "まさか (पटक्कै / यस्तो होला भनेर): सही उत्तर — अप्रत्याशित परिणाममा अविश्वास जनाउँछ।"
+        ]
+      },
+      {
+        num: "29",
+        q: "<ruby>一度<rt>いちど</rt></ruby><ruby>失敗<rt>しっぱい</rt></ruby>したからといって<ruby>諦<rt>あきら</rt></ruby>めず、（　　）<ruby>挑戦<rt>ちょうせん</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+        options: ["ふたたび", "まことに", "よほど", "ひろびろと"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: एकपटक असफल भयो भन्दैमा हार नमानी फेरि प्रयास गर्नु महत्त्वपूर्ण छ।",
+        optNe: [
+          "ふたたび (फेरि / पुनः): सही उत्तर — दोस्रो प्रयास जनाउँछ।",
+          "まことに (साँच्चै): मिल्दैन।",
+          "よほど (निकै): मिल्दैन।",
+          "ひろびろと (फराकिलो): मिल्दैन।"
+        ]
+      },
+      {
+        num: "30",
+        q: "<ruby>彼<rt>かれ</rt></ruby>は（　　）<ruby>難<rt>むずか</rt></ruby>しい<ruby>質問<rt>しつもん</rt></ruby>をして、<ruby>相手<rt>あいて</rt></ruby>の<ruby>反応<rt>はんのう</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめようとした。",
+        options: ["まれに", "なんとか", "わざと", "ともかく"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: उनले जानाजानी गाह्रो प्रश्न सोधेर अर्को व्यक्तिको प्रतिक्रिया जाँच्न खोजे।",
+        optNe: [
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "なんとか (जसरी हुन्छ): मिल्दैन।",
+          "わざと (जानाजानी): सही उत्तर — उद्देश्यपूर्ण रूपमा गरेको काम जनाउँछ।",
+          "ともかく (जे होस्): मिल्दैन।"
+        ]
+      },
+      {
+        num: "31",
+        q: "この<ruby>新<rt>あたら</rt></ruby>しいシステムを<ruby>導入<rt>どうにゅう</rt></ruby>すれば、<ruby>以前<rt>いぜん</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>より（　　）<ruby>効率<rt>こうりつ</rt></ruby>よく<ruby>作業<rt>さぎょう</rt></ruby>できる。",
+        options: ["ふと", "はるかに", "まもなく", "ぼんやり"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: यो नयाँ प्रणाली लागू गरे पहिलेको तरिकाभन्दा धेरै नै प्रभावकारी ढंगले काम गर्न सकिन्छ।",
+        optNe: [
+          "ふと (अचानक): मिल्दैन।",
+          "はるかに (धेरै नै / निकै): सही उत्तर — तुलनात्मक सुधारको मात्रा जनाउँछ।",
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "ぼんやり (धमिलो): मिल्दैन।"
+        ]
+      },
+      {
+        num: "32",
+        q: "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>はまだ<ruby>決<rt>き</rt></ruby>まっていないが、（　　）ホテルだけ<ruby>予約<rt>よやく</rt></ruby>しておこう。",
+        options: ["まさか", "みずから", "わざと", "とりあえず"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: यात्राको योजना अझै टुंगो लागेको छैन, तर अहिलेलाई होटल मात्र बुक गरौँ।",
+        optNe: [
+          "まさか (पटक्कै): मिल्दैन।",
+          "みずから (आफैँ): मिल्दैन।",
+          "わざと (जानाजानी): मिल्दैन।",
+          "とりあえず (अहिलेलाई): सही उत्तर — अस्थायी वा प्रारम्भिक कदम जनाउँछ।"
+        ]
+      },
+      {
+        num: "33",
+        q: "<ruby>授業中<rt>じゅぎょうちゅう</rt></ruby>、<ruby>彼<rt>かれ</rt></ruby>は<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を（　　）<ruby>見<rt>み</rt></ruby>つめていて、<ruby>先生<rt>せんせい</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いていなかった。",
+        options: ["ぼんやり", "まことに", "ますます", "わざわざ"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: कक्षामा उनी झ्यालबाहिर टोलाएर हेरिरहेका थिए र शिक्षकको कुरा सुनिरहेका थिएनन्।",
+        optNe: [
+          "ぼんやり (टोलाएर / ध्यान नदिई): सही उत्तर — '見つめる' सँग मिल्छ।",
+          "まことに (साँच्चै): मिल्दैन।",
+          "ますます (झन्झन्): मिल्दैन।",
+          "わざわざ (विशेष गरी): मिल्दैन।"
+        ]
+      },
+      {
+        num: "34",
+        q: "<ruby>参加<rt>さんか</rt></ruby>するかどうかは（　　）、まずは<ruby>説明会<rt>せつめいかい</rt></ruby>に<ruby>出席<rt>しゅっせき</rt></ruby>してみてください。",
+        options: ["はるかに", "まもなく", "ともかく", "やがて"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: सहभागी हुने कि नहुने भन्ने त जे होस्, पहिले जानकारी सत्रमा उपस्थित भएर हेर्नुहोस्।",
+        optNe: [
+          "はるかに (धेरै): मिल्दैन।",
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "ともかく (जे होस्): सही उत्तर — निर्णयलाई पछि राखेर पहिलो काम गर्न भन्छ।",
+          "やがて (अन्ततः): मिल्दैन।"
+        ]
+      },
+      {
+        num: "35",
+        q: "このホテルは<ruby>駅<rt>えき</rt></ruby>から<ruby>少<rt>すこ</rt></ruby>し<ruby>遠<rt>とお</rt></ruby>い（　　）、<ruby>料金<rt>りょうきん</rt></ruby>が<ruby>安<rt>やす</rt></ruby>く、<ruby>部屋<rt>へや</rt></ruby>もきれいだ。",
+        options: ["まれに", "わりに", "みずから", "ふたたび"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: यो होटल स्टेसनबाट अलि टाढा भए पनि शुल्क सस्तो छ र कोठा पनि सफा छ।",
+        optNe: [
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "わりに (को तुलनामा): सही उत्तर — '遠いわりに' ले टाढा हुनुको अपेक्षाविपरीत राम्रो पक्ष देखाउँछ।",
+          "みずから (आफैँ): मिल्दैन।",
+          "ふたたび (फेरि): मिल्दैन।"
+        ]
+      },
+      {
+        num: "36",
+        q: "<ruby>長<rt>なが</rt></ruby>い<ruby>間<rt>あいだ</rt></ruby><ruby>努力<rt>どりょく</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けてきた<ruby>彼<rt>かれ</rt></ruby>にも、（　　）<ruby>成功<rt>せいこう</rt></ruby>する<ruby>日<rt>ひ</rt></ruby>が<ruby>来<rt>く</rt></ruby>るだろう。",
+        options: ["とりあえず", "わざと", "ふと", "やがて"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: लामो समयदेखि मेहनत गर्दै आएका उनलाई पनि अन्ततः सफल हुने दिन आउनेछ।",
+        optNe: [
+          "とりあえず (अहिलेलाई): मिल्दैन।",
+          "わざと (जानाजानी): मिल्दैन।",
+          "ふと (अचानक): मिल्दैन।",
+          "やがて (अन्ततः / केही समयपछि): सही उत्तर — भविष्यको समय जनाउँछ।"
+        ]
+      },
+      {
+        num: "37",
+        q: "<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えるにつれて、<ruby>日本語<rt>にほんご</rt></ruby><ruby>教材<rt>きょうざい</rt></ruby>の<ruby>需要<rt>じゅよう</rt></ruby>も（　　）<ruby>高<rt>たか</rt></ruby>まっている。",
+        options: ["よほど", "ともかく", "ますます", "まことに"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: जापानी सिक्ने मानिस बढ्दै जाँदा सामग्रीको माग पनि झन्झन् बढ्दैछ।",
+        optNe: [
+          "よほど (निकै): मिल्दैन।",
+          "ともかく (जे होस्): मिल्दैन।",
+          "ますます (झन्झन्): सही उत्तर — बढ्दो प्रवृत्ति जनाउँछ।",
+          "まことに (साँच्चै): मिल्दैन।"
+        ]
+      },
+      {
+        num: "38",
+        q: "（　　）<ruby>自信<rt>じしん</rt></ruby>がなければ、あのような<ruby>大<rt>おお</rt></ruby>きな<ruby>決断<rt>けつだん</rt></ruby>はできなかっただろう。",
+        options: ["よほど", "まもなく", "ふたたび", "はやめに"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: निकै आत्मविश्वास नभए त्यस्तो ठूलो निर्णय गर्न सकिने थिएन होला।",
+        optNe: [
+          "よほど (निकै / काफी): सही उत्तर — आत्मविश्वासको उच्च स्तर जनाउँछ।",
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "ふたたび (फेरि): मिल्दैन।",
+          "はやめに (चाँडै): मिल्दैन।"
+        ]
+      },
+      {
+        num: "39",
+        q: "<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は<ruby>渋滞<rt>じゅうたい</rt></ruby>が<ruby>予想<rt>よそう</rt></ruby>されるので、いつもより（　　）<ruby>出発<rt>しゅっぱつ</rt></ruby>しましょう。",
+        options: ["まさか", "ぼんやり", "まれに", "はやめに"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: भोलि बिहान जाम हुने अनुमान भएकाले सधैँभन्दा अलि चाँडै हिँडौँ।",
+        optNe: [
+          "まさか (पटक्कै): मिल्दैन।",
+          "ぼんやり (धमिलो): मिल्दैन।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "はやめに (अलि चाँडै): सही उत्तर — समय अगाडि निस्कन सुझाव दिन्छ।"
+        ]
+      },
+      {
+        num: "40",
+        q: "<ruby>彼<rt>かれ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>は<ruby>分<rt>わ</rt></ruby>かりにくかったが、<ruby>何<rt>なん</rt></ruby>とか<ruby>内容<rt>ないよう</rt></ruby>を<ruby>理解<rt>りかい</rt></ruby>することができた。この<ruby>文<rt>ぶん</rt></ruby>の「<ruby>何<rt>なん</rt></ruby>とか」と<ruby>最<rt>もっと</rt></ruby>も<ruby>近<rt>ちか</rt></ruby>い<ruby>意味<rt>いみ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つものはどれか。",
+        options: ["まことに", "なんとか", "わざわざ", "はるかに"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: उनको व्याख्या बुझ्न गाह्रो थियो, तर जसरी हुन्छ विषयवस्तु बुझ्न सकियो।",
+        optNe: [
+          "まことに (साँच्चै): समानार्थी होइन।",
+          "なんとか (जसरी हुन्छ): सही उत्तर — दिइएको शब्दकै प्रत्यक्ष समानार्थी हो।",
+          "わざわざ (विशेष गरी): समानार्थी होइन।",
+          "はるかに (धेरै): समानार्थी होइन।"
+        ]
+      },
+      {
+        num: "41",
+        q: "<ruby>旅行先<rt>りょこうさき</rt></ruby>をどこにするかは（　　）、まず<ruby>休<rt>やす</rt></ruby>みが<ruby>取<rt>と</rt></ruby>れるかどうか<ruby>確認<rt>かくにん</rt></ruby>しよう。",
+        options: ["ふたたび", "よほど", "ともかく", "のんびり"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: घुम्न जाने ठाउँ कहाँ राख्ने भन्ने जे होस्, पहिले बिदा मिल्छ कि मिल्दैन जाँचौँ।",
+        optNe: [
+          "ふたたび (फेरि): मिल्दैन।",
+          "よほど (निकै): मिल्दैन।",
+          "ともかく (जे होस्): सही उत्तर — प्राथमिक काममा ध्यान केन्द्रित गर्छ।",
+          "のんびり (आरामसँग): मिल्दैन।"
+        ]
+      },
+      {
+        num: "42",
+        q: "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>人<rt>ひと</rt></ruby>に<ruby>頼<rt>たよ</rt></ruby>るだけでなく、（　　）<ruby>問題<rt>もんだい</rt></ruby>を<ruby>解決<rt>かいけつ</rt></ruby>しようと<ruby>努力<rt>どりょく</rt></ruby>した。",
+        options: ["みずから", "ぼんやり", "まれに", "やがて"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: उनी अरूमा भर पर्नुका साथै आफैँ समस्या समाधान गर्न प्रयासरत रहिन्।",
+        optNe: [
+          "みずから (आफैँ): सही उत्तर — आफ्नै प्रयास जनाउँछ।",
+          "ぼんやり (धमिलो): मिल्दैन।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "やがて (अन्ततः): मिल्दैन।"
+        ]
+      },
+      {
+        num: "43",
+        q: "その<ruby>映画<rt>えいが</rt></ruby>は<ruby>公開<rt>こうかい</rt></ruby>されてから、<ruby>若者<rt>わかもの</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に<ruby>人気<rt>にんき</rt></ruby>が（　　）<ruby>高<rt>たか</rt></ruby>まっている。",
+        options: ["なんとか", "とりあえず", "わざと", "ますます"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: त्यो चलचित्र प्रदर्शन भएपछि युवाहरूमाझ लोकप्रियता झन्झन् बढ्दैछ।",
+        optNe: [
+          "なんとか (जसरी हुन्छ): मिल्दैन।",
+          "とりあえず (अहिलेलाई): मिल्दैन।",
+          "わざと (जानाजानी): मिल्दैन।",
+          "ますます (झन्झन्): सही उत्तर — लोकप्रियता बढ्दै गएको जनाउँछ।"
+        ]
+      },
+      {
+        num: "44",
+        q: "（　　）<ruby>彼<rt>かれ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまったのだろうか。",
+        options: ["はるかに", "まさか", "ふたたび", "ひろびろと"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: कतै उनले मेरो नाम बिर्सेका त छैनन् होला? (अविश्वास/शंका)",
+        optNe: [
+          "はるかに (धेरै): मिल्दैन।",
+          "まさか (कतै / यस्तो त होला र): सही उत्तर — प्रश्नसँगै शंका वा अविश्वास जनाउँछ।",
+          "ふたたび (फेरि): मिल्दैन।",
+          "ひろびろと (फराकिलो): मिल्दैन।"
+        ]
+      },
+      {
+        num: "45",
+        q: "<ruby>新<rt>あたら</rt></ruby>しい<ruby>道路<rt>どうろ</rt></ruby>が<ruby>完成<rt>かんせい</rt></ruby>したおかげで、<ruby>以前<rt>いぜん</rt></ruby>より（　　）<ruby>短<rt>みじか</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>で<ruby>目的地<rt>もくてきち</rt></ruby>に<ruby>着<rt>つ</rt></ruby>けるようになった。",
+        options: ["まことに", "まれに", "はるかに", "ともかく"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: नयाँ बाटो बनेकाले पहिलेभन्दा धेरै कम समयमा गन्तव्यमा पुग्न सकिने भयो।",
+        optNe: [
+          "まことに (साँच्चै): मिल्दैन।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "はるかに (धेरै नै): सही उत्तर — समयको ठूलो बचत जनाउँछ।",
+          "ともかく (जे होस्): मिल्दैन।"
+        ]
+      },
+      {
+        num: "46",
+        q: "<ruby>今日<rt>きょう</rt></ruby>は<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>予定<rt>よてい</rt></ruby>がないので、<ruby>家<rt>いえ</rt></ruby>で（　　）<ruby>過<rt>す</rt></ruby>ごすつもりだ。",
+        options: ["のんびり", "わざわざ", "みずから", "よほど"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: आज खासै कार्यक्रम नभएकाले घरमै आरामसँग बिताउने विचार छ।",
+        optNe: [
+          "のんびり (आरामसँग): सही उत्तर — फुर्सदिलो समय बिताउने अर्थ दिन्छ।",
+          "わざわざ (विशेष गरी): मिल्दैन।",
+          "みずから (आफैँ): मिल्दैन।",
+          "よほど (निकै): मिल्दैन।"
+        ]
+      },
+      {
+        num: "47",
+        q: "<ruby>友人<rt>ゆうじん</rt></ruby>と<ruby>話<rt>はな</rt></ruby>していたら、（　　）<ruby>面白<rt>おもしろ</rt></ruby>いアイデアが<ruby>頭<rt>あたま</rt></ruby>に<ruby>浮<rt>う</rt></ruby>かんだ。",
+        options: ["まもなく", "とりあえず", "まれに", "ふと"],
+        answer: 3,
+        sentenceNe: "वाक्यको अर्थ: साथीसँग कुरा गरिरहँदा अचानक रमाइलो विचार दिमागमा आयो।",
+        optNe: [
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "とりあえず (अहिलेलाई): मिल्दैन।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "ふと (अचानक): सही उत्तर — एक्कासि विचार फुर्दा प्रयोग हुन्छ।"
+        ]
+      },
+      {
+        num: "48",
+        q: "<ruby>忙<rt>いそが</rt></ruby>しい<ruby>中<rt>なか</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>のために（　　）<ruby>時間<rt>じかん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ってくれて、<ruby>本当<rt>ほんとう</rt></ruby>にありがとう。",
+        options: ["ぼんやり", "わざわざ", "まもなく", "はるかに"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: व्यस्तताबीच मेरा लागि विशेष समय निकालिदिनुभएकोमा साँच्चै धन्यवाद।",
+        optNe: [
+          "ぼんやり (धमिलो): मिल्दैन।",
+          "わざわざ (विशेष गरी / दुःख गरेर): सही उत्तर — आभार व्यक्त गर्दा प्रयोग हुन्छ।",
+          "まもなく (केही बेरमै): मिल्दैन।",
+          "はるかに (धेरै): मिल्दैन।"
+        ]
+      },
+      {
+        num: "49",
+        q: "<ruby>彼<rt>かれ</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>が<ruby>忙<rt>いそが</rt></ruby>しい（　　）、<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>欠<rt>か</rt></ruby>かさず<ruby>子<rt>こ</rt></ruby>どもの<ruby>学校<rt>がっこう</rt></ruby><ruby>行事<rt>ぎょうじ</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>している。",
+        options: ["わりに", "はるかに", "まれに", "ともかく"],
+        answer: 0,
+        sentenceNe: "वाक्यको अर्थ: काममा व्यस्त भए पनि उनी हरेक हप्ता नछुटाई छोराछोरीको विद्यालय कार्यक्रममा सहभागी हुन्छन्।",
+        optNe: [
+          "わりに (को तुलनामा): सही उत्तर — व्यस्तताको बाबजुद सहभागिता जनाउँछ।",
+          "はるかに (धेरै): मिल्दैन।",
+          "まれに (कहिलेकाहीँ): मिल्दैन।",
+          "ともかく (जे होस्): मिल्दैन।"
+        ]
+      },
+      {
+        num: "50",
+        q: "これまでの<ruby>話<rt>はなし</rt></ruby>を（　　）、<ruby>今回<rt>こんかい</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>は<ruby>準備不足<rt>じゅんびぶそく</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby>だったということだ。",
+        options: ["ふたたび", "よほど", "<ruby>要<rt>よう</rt></ruby>するに", "わざわざ"],
+        answer: 2,
+        sentenceNe: "वाक्यको अर्थ: अहिलेसम्मका कुरा छोटकरीमा भन्दा, यो समस्या तयारीको कमीले भएको हो।",
+        optNe: [
+          "ふたたび (फेरि): मिल्दैन।",
+          "よほど (निकै): मिल्दैन।",
+          "要するに (छोटकरीमा भन्दा / सारमा): सही उत्तर — निष्कर्ष वा सारांश जनाउँछ।",
+          "わざわざ (विशेष गरी): मिल्दैन।"
+        ]
+      },
+      {
+        num: "40 (b)",
+        q: "<ruby>終電<rt>しゅうでん</rt></ruby>に<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>うか<ruby>心配<rt>しんぱい</rt></ruby>だったが、<ruby>駅<rt>えき</rt></ruby>まで<ruby>走<rt>はし</rt></ruby>って（　　）<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>った。",
+        options: ["まことに", "なんとか", "わざわざ", "はるかに"],
+        answer: 1,
+        sentenceNe: "वाक्यको अर्थ: अन्तिम रेल भ्याइन्छ कि भन्ने चिन्ता थियो, तर स्टेसनसम्म दौडेर जसरी हुन्छ भ्याइयो।",
+        optNe: [
+          "まことに (साँच्चै): मिल्दैन।",
+          "なんとか (जसरी हुन्छ / मुस्किलले): सही उत्तर — कठिन प्रयासपछि सफलता जनाउँछ।",
+          "わざわざ (विशेष गरी): मिल्दैन।",
+          "はるかに (धेरै): मिल्दैन।"
+        ]
+      }
+    ];
+
+    const state = {
+      selected: Array(quizData.length).fill(null),
+      revealed: Array(quizData.length).fill(false),
+      filter: "all",
+      furigana: true
+    };
+
+    const quizContainer = document.getElementById("quizContainer");
+    const scoreText = document.getElementById("scoreText");
+    const answeredText = document.getElementById("answeredText");
+    const correctCountText = document.getElementById("correctCountText");
+    const wrongCountText = document.getElementById("wrongCountText");
+    const progressBar = document.getElementById("progressBar");
+    const summaryBox = document.getElementById("summaryBox");
+    const summaryText = document.getElementById("summaryText");
+    const furiganaToggleBtn = document.getElementById("furiganaToggleBtn");
+
+    function updateStats() {
+      let correct = 0;
+      let wrong = 0;
+      let answered = 0;
+
+      state.selected.forEach((sel, i) => {
+        if (sel !== null) {
+          answered++;
+          if (sel === quizData[i].answer) correct++;
+          else wrong++;
+        }
+      });
+
+      scoreText.textContent = `अंक: ${correct} / ${quizData.length}`;
+      answeredText.textContent = `उत्तर दिइएको: ${answered} / ${quizData.length}`;
+      correctCountText.textContent = `सही: ${correct}`;
+      wrongCountText.textContent = `गलत: ${wrong}`;
+      progressBar.style.width = `${(answered / quizData.length) * 100}%`;
+
+      if (answered === quizData.length) {
+        const pct = Math.round((correct / quizData.length) * 100);
+        summaryText.textContent = `तपाईंले ${quizData.length} मध्ये ${correct} प्रश्न सही गर्नुभयो (${pct}%)।`;
+        summaryBox.classList.add("show");
+      } else {
+        summaryBox.classList.remove("show");
+      }
+    }
+
+    function render() {
+      quizContainer.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+      let visibleCount = 0;
+
+      quizData.forEach((item, idx) => {
+        const sel = state.selected[idx];
+        const isAnswered = sel !== null;
+        const isCorrect = isAnswered && sel === item.answer;
+        const isWrong = isAnswered && sel !== item.answer;
+
+        if (state.filter === "unanswered" && isAnswered) return;
+        if (state.filter === "correct" && !isCorrect) return;
+        if (state.filter === "incorrect" && !isWrong) return;
+
+        visibleCount++;
+
+        const card = document.createElement("div");
+        card.className = "question-card" + (isCorrect ? " is-correct" : isWrong ? " is-wrong" : "");
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        const badgeClass = !isAnswered ? "badge-pending" : isCorrect ? "badge-correct" : "badge-wrong";
+        const badgeText = !isAnswered ? "बाँकी" : isCorrect ? "✅ सही" : "❌ गलत";
+        header.innerHTML = `<span>प्रश्न ${item.num}</span><span class="badge ${badgeClass}">${badgeText}</span>`;
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerHTML = item.q;
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `${labels[oIdx]}. ${opt}`;
+
+          if (state.revealed[idx] || isAnswered) {
+            btn.disabled = true;
+            if (oIdx === item.answer) btn.classList.add("correct");
+            else if (oIdx === sel) btn.classList.add("incorrect");
+          }
+
+          btn.addEventListener("click", () => {
+            state.selected[idx] = oIdx;
+            state.revealed[idx] = true;
+            render();
+          });
+
+          optsDiv.appendChild(btn);
+        });
+
+        const expDiv = document.createElement("div");
+        expDiv.className = "explanation" + (state.revealed[idx] ? " show" : "");
+        const listItems = item.optNe
+          .map((txt, oIdx) => `<li class="${oIdx === item.answer ? "is-correct" : ""}">${labels[oIdx]}. ${txt}</li>`)
+          .join("");
+
+        expDiv.innerHTML = `
+          <h4>📖 नेपाली व्याख्या</h4>
+          <p class="sentence-ne">${item.sentenceNe}</p>
+          <ul class="opt-explanations">${listItems}</ul>
+        `;
+
+        card.appendChild(header);
+        card.appendChild(qText);
+        card.appendChild(optsDiv);
+        card.appendChild(expDiv);
+        quizContainer.appendChild(card);
+      });
+
+      if (visibleCount === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "यस फिल्टरमा देखाउनका लागि कुनै प्रश्न छैन।";
+        quizContainer.appendChild(empty);
+      }
+
+      updateStats();
+    }
+
+    furiganaToggleBtn.addEventListener("click", () => {
+      state.furigana = !state.furigana;
+      document.body.classList.toggle("hide-furigana", !state.furigana);
+      furiganaToggleBtn.classList.toggle("on", state.furigana);
+      furiganaToggleBtn.textContent = state.furigana ? "ふりがな: ON" : "ふりがな: OFF";
+    });
+
+    document.querySelectorAll("#filterBar .btn-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterBar .btn-filter").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("revealAllBtn").addEventListener("click", () => {
+      state.revealed = state.revealed.map(() => true);
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.selected.fill(null);
+      state.revealed.fill(false);
+      state.filter = "all";
+      document.querySelectorAll("#filterBar .btn-filter").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      render();
+    });
+
+    // Ensure DOM is fully loaded before rendering the quiz
+    try {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", render);
+      } else {
+        render();
+      }
+    } catch (err) {
+      console.error("Quiz initialization error:", err);
+    }
+  </script>
+</body>
+</html>
